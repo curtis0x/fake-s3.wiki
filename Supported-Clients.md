@@ -22,4 +22,4 @@ For S3 cmd you need to setup your dns to contain subdomain buckets since it does
 You can use a config like this to make it work. [Gist](https://gist.github.com/2409369)
 
 Then just run
-`s3cmd -c myconfig mb bucket`
+`s3cmd -c myconfig mb s3://my_bucket`
