@@ -19,7 +19,7 @@ Here are some of the snippets for various S3 clients in different languages.
 **s3cmd**
 
 For S3 cmd you need to setup your dns to contain subdomain buckets since it doesn't do path style S3 requests.
-You can use a config like this to make it work. https://gist.github.com/2409369
+You can use a config like this to make it work. [Gist](https://gist.github.com/2409369)
 
 Then just run
 `s3cmd -c myconfig mb bucket`
