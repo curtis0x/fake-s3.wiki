@@ -15,6 +15,28 @@ Here are some of the snippets for various S3 clients in different languages.
                            {:multi_thread => false, :server => 'localhost',
                             :port => 10453, :protocol => 'http',:no_subdomains => true }
 
+
+**Fog**
+
+```
+connection = Fog::Storage::AWS.new(aws_access_key_id: 123, aws_secret_access_key: 123, port: 10001, host: 'localhost', scheme: 'http')
+```
+
+I also needed the following monkeypatch to make it work.
+
+```
+  require 'fog/aws/models/storage/files'
+
+  # fog always expects Last-Modified and ETag headers to present
+  # We relax this requirement to support fakes3
+  class Fog::Storage::AWS::Files
+    def normalise_headers(headers)
+      headers['Last-Modified'] = Time.parse(headers['Last-Modified']) if headers['Last-Modified']
+      headers['ETag'].gsub!('"','') if headers['ETag']
+    end
+  end
+```
+
 ## Command Line Tools
 **s3cmd**
 
