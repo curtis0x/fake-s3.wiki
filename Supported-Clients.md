@@ -19,7 +19,7 @@ Here are some of the snippets for various S3 clients in different languages.
 **Fog**
 
 ```
-connection = Fog::Storage::AWS.new(aws_access_key_id: 123, aws_secret_access_key: 123, port: 10001, host: 'localhost', scheme: 'http')
+connection = Fog::Storage::AWS.new(aws_access_key_id: 123, aws_secret_access_key: "asdf", port: 10001, host: 'localhost', scheme: 'http')
 ```
 
 I also needed the following monkeypatch to make it work.
