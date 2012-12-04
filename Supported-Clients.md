@@ -26,6 +26,8 @@ Here are some of the snippets for various S3 clients in different languages.
 
 If you've disabled SSL as part of an `AWS.config` call and attempt to use services that have not been redirected (such as STS) you will need to enable SSL for those services. Note that this configuration has not been extensively tested with non-S3 services from the AWS-SDK gem.
 
+I would recommend using a hostname other than localhost. You will need to create DNS entries for `somebucket.s3_endpoint` in order to use fakes3.
+
 **Fog**
 
 ```
