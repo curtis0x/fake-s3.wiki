@@ -21,7 +21,7 @@ Here are some of the snippets for various S3 clients in different languages.
         :access_key_id => 'YOUR_ACCESS_KEY_ID',
         :secret_access_key => 'YOUR_SECRET_ACCESS_KEY',
         :s3_endpoint => 'localhost',
-        :s3_port => '10001',
+        :s3_port => 10001,
         :use_ssl => false)
 
 If you've disabled SSL as part of an `AWS.config` call and attempt to use services that have not been redirected (such as STS) you will need to enable SSL for those services. Note that this configuration has not been extensively tested with non-S3 services from the AWS-SDK gem.
