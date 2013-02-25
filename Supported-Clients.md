@@ -28,6 +28,16 @@ If you've disabled SSL as part of an `AWS.config` call and attempt to use servic
 
 I would recommend using a hostname other than localhost. You will need to create DNS entries for `somebucket.s3_endpoint` in order to use fakes3.
 
+As an alternative to creating DNS entries, at least with aws-sdk, you can use a configuration like so:
+
+    AWS::S3.new(
+        :access_key_id => 'YOUR_ACCESS_KEY_ID',
+        :secret_access_key => 'YOUR_SECRET_ACCESS_KEY',
+        :s3_endpoint => 'localhost',
+        :s3_force_path_style => true,
+        :s3_port => 10001,
+        :use_ssl => false)
+
 **Fog**
 
 ```
