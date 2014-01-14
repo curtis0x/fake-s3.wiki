@@ -62,7 +62,13 @@ I also needed the following monkeypatch to make it work.
 
 **AWS SDK**
 
+Clone from [S3_Uploader](https://github.com/awslabs/aws-sdk-android-samples/tree/master/S3_Uploader)
+
+Modify S3UploaderActivity.java
+```
 s3Client.setEndpoint("http://your-server-ip");
+```
+Change ACCESS_KEY_ID and SECRET_KEY in Constants.java
 
 ## Command Line Tools
 **s3cmd**
