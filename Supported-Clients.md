@@ -68,3 +68,8 @@ You can use a config like this to make it work. [Gist](https://gist.github.com/2
 
 Then just run
 `s3cmd -c myconfig mb s3://my_bucket`
+
+## Android
+**AWS SDK**
+
+s3Client.setEndpoint("http://your-server-ip");
