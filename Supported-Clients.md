@@ -72,13 +72,15 @@ Change ACCESS_KEY_ID and SECRET_KEY in Constants.java
 
 ## Java
 
+**AWS SDK**
+
     BasicAWSCredentials credentials = new BasicAWSCredentials("foo", "bar")
     AmazonS3Client s3Client = new AmazonS3Client(credentials)
     s3Client.setEndpoint("http://localhost:4567")
 
 You will have to set up your DNS or hosts file to contain subdomain buckets. On Unix, edit /etc/hosts and add:
 
-127.0.0.1 bucketname.localhost
+    127.0.0.1 bucketname.localhost
 
 ## Command Line Tools
 **s3cmd**
