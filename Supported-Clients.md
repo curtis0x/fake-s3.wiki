@@ -77,8 +77,9 @@ Change ACCESS_KEY_ID and SECRET_KEY in Constants.java
     BasicAWSCredentials credentials = new BasicAWSCredentials("foo", "bar")
     AmazonS3Client s3Client = new AmazonS3Client(credentials)
     s3Client.setEndpoint("http://localhost:4567")
+    s3Client.setS3ClientOptions(new S3ClientOptions().withPathStyleAccess(true));
 
-You will have to set up your DNS or hosts file to contain subdomain buckets. On Unix, edit /etc/hosts and add:
+If you do not set path style access (and use the default virtual-host style), you will have to set up your DNS or hosts file to contain subdomain buckets. On Unix, edit /etc/hosts and add:
 
     127.0.0.1 bucketname.localhost
 
