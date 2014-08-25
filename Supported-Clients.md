@@ -91,3 +91,17 @@ You can use a config like this to make it work. [Gist](https://gist.github.com/2
 
 Then just run
 `s3cmd -c myconfig mb s3://my_bucket`
+
+## node.js
+
+**Knox**
+
+    var knox = require('knox');
+    knox.createClient({
+      key: '123',
+      secret: 'abc',
+      bucket: 'my_bucket',
+      endpoint: 'localhost',
+      style: 'path',
+      port: 10001
+    });
