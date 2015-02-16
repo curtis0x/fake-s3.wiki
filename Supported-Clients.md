@@ -38,6 +38,15 @@ As an alternative to creating DNS entries, at least with aws-sdk, you can use a 
         :s3_port => 10001,
         :use_ssl => false)
 
+**AWS-SDK V2**
+
+    Aws::S3::Client.new(
+        :access_key_id => 'YOUR_ACCESS_KEY_ID',
+        :secret_access_key => 'YOUR_SECRET_ACCESS_KEY',
+        :region => 'YOUR_REGION',
+        :endpoint => 'http://localhost:10001/',
+        :force_path_style => true)
+
 **Fog**
 
 ```
