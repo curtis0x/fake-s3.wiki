@@ -105,16 +105,21 @@ Then just run
 
 **Knox**
 
-    var knox = require('knox');
-    knox.createClient({
-      key: '123',
-      secret: 'abc',
-      bucket: 'my_bucket',
-      endpoint: 'localhost',
-      style: 'path',
-      port: 10001
-    });
+```sh
+$ npm install --save knox
+```
 
+```javascript
+var knox = require('knox');
+knox.createClient({
+  key: '123',
+  secret: 'abc',
+  bucket: 'my_bucket',
+  endpoint: 'localhost',
+  style: 'path',
+  port: 10001
+});
+```
 
 **aws-sdk**
 
