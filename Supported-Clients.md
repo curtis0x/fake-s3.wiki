@@ -114,3 +114,34 @@ Then just run
       style: 'path',
       port: 10001
     });
+
+
+**aws-sdk**
+
+```sh
+$ npm install --save aws-sdk
+```
+
+```javascript
+var fs = require('fs')
+var AWS = require('aws-sdk')
+
+var config = {
+  s3ForcePathStyle: true,
+  accessKeyId: 'ACCESS_KEY_ID',
+  secretAccessKey: 'SECRET_ACCESS_KEY',
+  endpoint: new AWS.Endpoint('http://localhost:10001')
+}
+
+var client = new AWS.S3(config)
+
+var params = {
+  Key: 'Key',
+  Bucket: 'Bucket',
+  Body: fs.createReadStream('./image.png')
+}
+
+client.upload(params, function uploadCallback (err, data) {
+  console.log(err, data)
+})
+```
