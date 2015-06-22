@@ -101,6 +101,18 @@ You can use a config like this to make it work. [Gist](https://gist.github.com/2
 Then just run
 `s3cmd -c myconfig mb s3://my_bucket`
 
+**bash**
+
+For very simple cases, you can use the following shell to generate the metadata file:
+
+```bash
+  echo ":md5: $(md5 -q "$1")"
+  echo ":content_type: $(file -b --mime-type "$1")"
+  echo ":size: $(du "$1"| awk '{print $1;}')"
+  echo ":modified_date: '$(date +%Y-%m-%dT%T.000Z)'"
+  echo ":custom_metadata: {}"
+```
+
 ## node.js
 
 **Knox**
