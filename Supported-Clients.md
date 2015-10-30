@@ -162,3 +162,31 @@ client.upload(params, function uploadCallback (err, data) {
   console.log(err, data)
 })
 ```
+
+**pkgcloud**
+
+```sh
+$ npm install --save pkgcloud
+```
+
+```javascript
+var fs = require('fs')
+var pkgcloud = require('pkgcloud')
+
+var config = {
+  provider: 'amazon',
+  protocol: 'http://',
+  serversUrl: 'localhost:8000',
+  accessKeyId: 'ACCESS_KEY_ID',
+  accessKey: 'SECRET_ACCESS_KEY'
+}
+
+var client = pkgcloud.storage.createClient(config)
+
+var params = {
+  remote: 'Key',
+  container: 'Bucket'
+}
+
+fs.createReadStream('./image.png').pipe(client.upload(params));
+```
