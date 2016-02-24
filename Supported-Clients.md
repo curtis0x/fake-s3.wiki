@@ -61,7 +61,7 @@ I also needed the following monkeypatch to make it work.
   # fog always expects Last-Modified and ETag headers to present
   # We relax this requirement to support fakes3
   class Fog::Storage::AWS::Files
-    def normalise_headers(headers)
+    def normalize_headers(headers)
       headers['Last-Modified'] = Time.parse(headers['Last-Modified']) if headers['Last-Modified']
       headers['ETag'].gsub!('"','') if headers['ETag']
     end
