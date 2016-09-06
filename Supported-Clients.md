@@ -93,6 +93,34 @@ If you do not set path style access (and use the default virtual-host style), yo
     127.0.0.1 bucketname.localhost
 
 ## Command Line Tools
+**aws-cli**
+
+Using the aws-cli (version aws-cli/1.10.61 Python/2.7.9 Linux/4.4.15-moby botocore/1.4.51)
+
+A few notes from my tests:
+* make the client machine resolve s3.amazonaws.com to wherever fakes3 is running (eg: edit /etc/hosts).  I haven't tried the fakes3 server options to specify address and/or hostname
+* aws-cli will look for credentials.  In my tests I only tested with AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY as environment variables
+* I've only needed to test creating a bucket (`mb`) and then pushing files to it (`cp`) both single files and recursively.  YMMV with other commands
+
+
+
+Example Commands:
+```
+$ fakes3 -r /tmp/s3 -p 80 &
+Loading FakeS3 with /tmp/s3 on port 80 with hostname s3.amazonaws.com
+[2016-09-06 04:24:13] INFO  WEBrick 1.3.1
+[2016-09-06 04:24:13] INFO  ruby 2.3.1 (2016-04-26) [x86_64-linux]
+[2016-09-06 04:24:13] INFO  WEBrick::HTTPServer#start: pid=655 port=80
+
+$ export AWS_ACCESS_KEY_ID=1234
+$ export AWS_SECRET_ACCESS_KEY=1234
+
+# Make Bucket required the region parameter to work
+$ aws --endpoint-url='http://s3.amazonaws.com' s3 mb s3://fakes3 --region us-west-1
+
+$ aws --endpoint-url='http://s3.amazonaws.com' s3 cp  ./tmp/data s3://fakes3/data --recursive
+```
+
 **s3cmd**
 
 For S3 cmd you need to setup your dns to contain subdomain buckets since it doesn't do path style S3 requests.
@@ -190,3 +218,4 @@ var params = {
 
 fs.createReadStream('./image.png').pipe(client.upload(params));
 ```
+
