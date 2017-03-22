@@ -219,3 +219,62 @@ var params = {
 fs.createReadStream('./image.png').pipe(client.upload(params));
 ```
 
+## Elixir
+
+**ex_aws**
+
+Add `ex_aws`, `sweet_xml` and `hackney` as dependencies:
+```elixir
+# mix.exs
+  def application do
+    # Specify extra applications you'll use from Erlang/Elixir
+    [extra_applications: [:logger, :ex_aws, :sweet_xml, :hackney]]
+  end
+
+  defp deps do
+    [
+      {:ex_aws, "~> 1.1"},
+      {:sweet_xml, "~> 0.6.5"},
+      {:hackney, "~> 1.7"}
+    ]
+  end
+```
+
+Install dependencies:
+
+    mix deps.get
+
+Configure stuffs in `config/config.exs`
+
+```elixir
+config :ex_aws,
+  access_key_id: [{:system, "AWS_ACCESS_KEY_ID"}, :instance_role],
+  secret_access_key: [{:system, "AWS_SECRET_ACCESS_KEY"}, :instance_role],
+  region: "fakes3"
+
+config :ex_aws, :s3,
+  scheme: "http://",
+  host: "localhost",
+  port: 4567
+```
+
+That's it!
+
+    export AWS_ACCESS_KEY_ID=123
+    export AWS_SECRET_ACCESS_KEY=asdf
+    iex -S mix
+    iex(1)> ExAws.S3.put_bucket("bukkit", "fakes3") |> ExAws.request
+    {:ok,
+     %{body: "",
+       headers: [{"Content-Type", "text/xml"}, {"Access-Control-Allow-Origin", "*"},
+        {"Server", "WEBrick/1.3.1 (Ruby/2.4.0/2016-12-24) OpenSSL/1.0.2k"},
+        {"Date", "Wed, 22 Mar 2017 14:11:22 GMT"}, {"Content-Length", "0"},
+        {"Connection", "Keep-Alive"}], status_code: 200}}
+    iex(2)> ExAws.S3.list_buckets |> ExAws.request
+    {:ok,
+     %{body: %{buckets: [%{creation_date: "2017-03-22T15:11:22.000Z",
+            name: "bukkit"}], owner: %{display_name: "FakeS3", id: "123"}},
+       headers: [{"Content-Type", "application/xml"},
+        {"Server", "WEBrick/1.3.1 (Ruby/2.4.0/2016-12-24) OpenSSL/1.0.2k"},
+        {"Date", "Wed, 22 Mar 2017 14:16:07 GMT"}, {"Content-Length", "303"},
+        {"Connection", "Keep-Alive"}], status_code: 200}}
