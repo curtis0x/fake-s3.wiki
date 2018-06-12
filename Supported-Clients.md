@@ -278,3 +278,12 @@ That's it!
         {"Server", "WEBrick/1.3.1 (Ruby/2.4.0/2016-12-24) OpenSSL/1.0.2k"},
         {"Date", "Wed, 22 Mar 2017 14:16:07 GMT"}, {"Content-Length", "303"},
         {"Connection", "Keep-Alive"}], status_code: 200}}
+
+## Boto 3 (Python 3)
+
+Only need to specif `endpoint_url`:
+
+    import boto3
+    s3 = boto3.resource('s3', endpoint_url='http://s3.localhost:4567')
+    for bucket in s3.buckets.all():
+        print(bucket.name)
