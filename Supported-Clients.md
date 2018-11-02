@@ -288,7 +288,17 @@ Only need to specif `endpoint_url`:
     for bucket in s3.buckets.all():
         print(bucket.name)
 
-## Golang
+## golang
+
+**aws-sdk-go**
 
 ```golang
+var conf = &aws.Config{
+	Credentials:      credentials.NewStaticCredentials("id", "secret", "token"),
+	Endpoint:         aws.String("http://localhost:4569"),
+	Region:           aws.String("us-west-2"),
+	DisableSSL:       aws.Bool(true),
+	S3ForcePathStyle: aws.Bool(true),
+}
+var s3 = s3.New(session.New(conf))
 ```
