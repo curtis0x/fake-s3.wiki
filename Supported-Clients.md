@@ -281,10 +281,10 @@ That's it!
 
 ## Boto 3 (Python 3)
 
-Only need to specif `endpoint_url`:
-
     import boto3
-    s3 = boto3.resource('s3', endpoint_url='http://s3.localhost:4567')
+    s3 = boto3.resource('s3', endpoint_url='http://localhost:4567',
+                        aws_access_key_id='123', aws_secret_access_key='abc')
+    s3.create_bucket(Bucket='my_bucket')
     for bucket in s3.buckets.all():
         print(bucket.name)
 
