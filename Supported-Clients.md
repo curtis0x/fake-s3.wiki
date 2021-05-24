@@ -161,7 +161,7 @@ knox.createClient({
 });
 ```
 
-**aws-sdk**
+**aws-sdk v2**
 
 ```sh
 $ npm install --save aws-sdk
@@ -189,6 +189,44 @@ var params = {
 client.upload(params, function uploadCallback (err, data) {
   console.log(err, data)
 })
+```
+
+**aws-sdk v3**
+
+```sh
+$ npm install --save @aws-sdk/client-s3
+```
+
+```javascript
+var fs = require('fs')
+var { S3Client, PutObjectCommand } = require('@aws-sdk/client-s3')
+
+var config = {
+  forcePathStyle: true,
+  credentials: {
+    accessKeyId: 'S3RVER',
+    secretAccessKey: 'S3RVER',
+  },
+  endpoint: 'http://localhost:4569'
+}
+
+var client = new S3Client(config)
+
+var params = {
+  Key: 'Key',
+  Bucket: 'Bucket',
+  Body: fs.createReadStream('./image.png')
+}
+
+client.send(new PutObjectCommand(params))
+  .then(
+    data => {
+      console.log(data)
+    },
+    err => {
+      console.error(err)
+    }
+  );
 ```
 
 **pkgcloud**
